@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff9ec4, #6ec1ff);
+}
+
+/* CARD */
+.card {
+  background: white;
+  width: 360px;
+  padding: 30px 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+h1 {
+  color: #1f3bb3;
+  font-size: 26px;
+  margin-bottom: 10px;
+  font-family: 'Pacifico', cursive;
+}
+
+.subtitle {
+  color: #444;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* HEART */
+.heart {
+  position: relative;
+  width: 60px;
+  height: 55px;
+  margin: 0 auto 20px;
+  background: #ff0000;
+  transform: rotate(-45deg);
+  border-radius: 6px;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 55px;
+  background: #ff0000;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -30px;
+  left: 0;
+}
+
+.heart::after {
+  left: 30px;
+  top: 0;
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.btn {
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn.yes {
+  background: #2f66e0;
+  color: white;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn.no {
+  background: #e5e5e5;
+  color: #444;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+/* NO button "nagtatakas" gamit hover animation */
+.card:hover .btn.no {
+  animation: moveNo 1s infinite;
+}
+
+@keyframes moveNo {
+  0% { top: 50%; left: 50%; }
+  20% { top: 10%; left: 70%; }
+  40% { top: 70%; left: 80%; }
+  60% { top: 20%; left: 20%; }
+  80% { top: 60%; left: 10%; }
+  100% { top: 50%; left: 50%; }
+}
+
+/* MESSAGE hidden by default */
+.message {
+  display: none;
+  color: #1f3bb3;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.message span {
+  display: block;
+  font-weight: normal;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Pet image style */
+.pet-image {
+  width: 150px;
+  height: auto;
+  margin-top: 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  animation: petPulse 1.2s ease-in-out infinite alternate;
+}
+
+/* Pet pulse animation */
+@keyframes petPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+/* SHOW MESSAGE WHEN YES CHECKED */
+#yes:checked ~ .message {
+  display: block;
+}
+
+/* hide buttons when YES checked */
+#yes:checked ~ .buttons {
+  display: none;
+}
+
+.footer-text {
+  color: #1f3bb3;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Hide "Choose wisely" when YES is checked */
+#yes:checked ~ .footer-text {
+  display: none;
+}
+
+/* FOOTER */
+.footer-text {
+  color: #1f3bb3;
+  font-weight: 600;
+  font-size: 14px;
+}
